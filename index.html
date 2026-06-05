@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AV Builders and Promotters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+<script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--primary:#006d96;--secondary:#f15f22;--bg:#fff;--fg:#000;--muted:#666;--border:#e8e8e8;--input:#f8f8f7}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh}
+.page{display:none}.page.active{display:block}
+nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo-wrap{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo-av{font-size:22px;font-weight:900;color:var(--secondary);font-style:italic;border:2px solid var(--secondary);padding:2px 8px;border-radius:4px}
+.logo-text .top{font-size:14px;font-weight:900;color:var(--primary);text-transform:uppercase;letter-spacing:1px}
+.logo-text .top span{color:var(--secondary)}
+.logo-text .bottom{font-size:9px;font-weight:700;color:var(--secondary);text-transform:uppercase;letter-spacing:3px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;font-weight:500;color:var(--fg);cursor:pointer;text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--primary)}
+.btn{display:inline-block;background:var(--primary);color:#fff;padding:9px 20px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:background .2s}
+.btn:hover{background:#005577}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.btn-sec{background:var(--secondary)}.btn-sec:hover{background:#c94d18}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--fg);border-radius:2px;transition:.3s}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:20px 5%;z-index:99;flex-direction:column;gap:16px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:15px;font-weight:500;color:var(--fg);cursor:pointer;padding:8px 0;border-bottom:1px solid var(--border)}
+
+/* HOME */
+.hero{background:linear-gradient(135deg,#004d6b 0%,#006d96 60%,#0099cc 100%);color:#fff;padding:80px 5% 60px;display:flex;align-items:center;gap:60px;min-height:480px}
+.hero-content{flex:1}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px}
+.hero h1{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.15;margin-bottom:16px}
+.hero h1 span{color:#f15f22}
+.hero p{font-size:16px;opacity:.9;margin-bottom:28px;max-width:480px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-img{flex:1;display:flex;justify-content:center;align-items:center}
+.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:32px;text-align:center;min-width:220px}
+.hero-card .big{font-size:48px;font-weight:900;color:#f15f22}
+.hero-card .label{font-size:13px;opacity:.8;margin-top:4px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding:40px 5%;background:var(--input);border-bottom:1px solid var(--border)}
+.stat-box{text-align:center;padding:20px}
+.stat-box .num{font-size:32px;font-weight:900;color:var(--primary)}
+.stat-box .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+.section{padding:60px 5%}
+.section-title{font-size:28px;font-weight:900;color:var(--fg);margin-bottom:8px}
+.section-sub{font-size:15px;color:var(--muted);margin-bottom:36px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:28px;transition:border-color .2s,transform .2s;cursor:pointer}
+.card:hover{border-color:var(--primary);transform:translateY(-3px)}
+.card-icon{width:48px;height:48px;background:color-mix(in srgb,var(--primary) 12%,transparent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:22px;color:var(--primary)}
+.card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted);line-height:1.6}
+.about-row{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+.about-text{flex:1;min-width:260px}
+.about-text p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+.about-side{flex:1;min-width:260px}
+.profile-card{background:var(--input);border:1px solid var(--border);border-radius:16px;padding:28px}
+.profile-card .avatar{width:64px;height:64px;background:color-mix(in srgb,var(--primary) 15%,transparent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--primary);margin-bottom:16px}
+.profile-card h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.profile-card .role{color:var(--primary);font-size:13px;font-weight:600;margin-bottom:16px}
+.profile-card .quote{font-size:13px;color:var(--muted);font-style:italic;line-height:1.7;border-left:3px solid var(--secondary);padding-left:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;margin-top:16px}
+.badge iconify-icon{color:var(--primary)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.testimonial{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px}
+.stars{color:#f15f22;font-size:14px;margin-bottom:10px}
+.testimonial p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.testimonial .author{font-weight:700;font-size:13px}
+.testimonial .loc{font-size:12px;color:var(--muted)}
+.cta-band{background:var(--secondary);color:#fff;padding:48px 5%;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta-band h2{font-size:24px;font-weight:900}
+.cta-band p{font-size:15px;opacity:.9;margin-top:6px}
+.cta-band .btn{background:#fff;color:var(--secondary)}
+
+/* SERVICES */
+.page-hero{background:var(--input);padding:48px 5%;border-bottom:1px solid var(--border)}
+.page-hero h1{font-size:clamp(24px,3vw,38px);font-weight:900;margin-bottom:8px}
+.page-hero p{color:var(--muted);font-size:15px;max-width:600px}
+.services-list{display:flex;flex-direction:column;gap:32px;padding:60px 5%}
+.service-item{display:flex;gap:28px;align-items:flex-start;padding:32px;background:#fff;border:1px solid var(--border);border-radius:16px;transition:border-color .2s}
+.service-item:hover{border-color:var(--primary)}
+.service-icon{width:56px;height:56px;background:color-mix(in srgb,var(--primary) 12%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--primary);flex-shrink:0}
+.service-item h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.service-item p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+
+/* PORTFOLIO */
+.filter-bar{padding:28px 5%;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+.filter-btn{padding:8px 18px;border:1px solid var(--border);border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;background:#fff;color:var(--muted);transition:.2s}
+.filter-btn.active,.filter-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;padding:40px 5%}
+.project-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .2s}
+.project-card:hover{transform:translateY(-4px)}
+.project-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.project-img .overlay{position:absolute;inset:0;background:rgba(0,109,150,.85);display:flex;align-items:center;justify-content:center;opacity:0;transition:.3s}
+.project-card:hover .overlay{opacity:1}
+.project-info{padding:20px}
+.project-info h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.project-info p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.project-meta{display:flex;gap:12px;font-size:12px;color:var(--muted)}
+.project-meta span{display:flex;align-items:center;gap:4px}
+
+/* CONTACT */
+.contact-wrap{display:flex;gap:48px;padding:60px 5%;flex-wrap:wrap}
+.contact-form-side{flex:1.2;min-width:280px}
+.contact-info-side{flex:1;min-width:260px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--fg)}
+.form-group input,.form-group textarea,.form-group select{width:100%;border:1px solid var(--border);border-radius:8px;padding:11px 14px;font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;background:#fff;color:var(--fg)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--primary)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.info-card{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px}
+.info-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.info-icon{width:40px;height:40px;background:color-mix(in srgb,var(--secondary) 15%,transparent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--secondary);flex-shrink:0}
+.info-item h4{font-size:13px;font-weight:700;margin-bottom:3px}
+.info-item p{font-size:13px;color:var(--muted);line-height:1.6}
+.map-placeholder{background:linear-gradient(135deg,#e8f4f8,#d0e8f0);border-radius:12px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);margin-top:20px;cursor:pointer;text-decoration:none;color:var(--primary)}
+.map-placeholder iconify-icon{font-size:40px}
+.map-placeholder p{font-size:13px;font-weight:600}
+.success-msg{background:#e8f5e9;border:1px solid #c8e6c9;color:#2e7d32;padding:14px 18px;border-radius:8px;font-size:14px;font-weight:600;display:none;margin-bottom:16px;align-items:center;gap:8px}
+.success-msg.show{display:flex}
+
+footer{background:#001e2e;color:#fff;padding:48px 5% 24px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px;margin-bottom:36px}
+.footer-logo .top{font-size:16px;font-weight:900;color:#fff;text-transform:uppercase;margin-bottom:4px}
+.footer-logo .top span{color:var(--secondary)}
+.footer-logo .tagline{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:2px;margin-top:2px}
+footer h4{font-size:13px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+footer a{display:block;font-size:13px;color:rgba(255,255,255,.7);margin-bottom:10px;cursor:pointer;text-decoration:none;transition:color .2s}
+footer a:hover{color:#fff}
+.footer-contact p{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.4)}
+
+@media(max-width:768px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .hero{flex-direction:column;padding:48px 5% 40px}.hero-img{display:none}
+  .about-row{flex-direction:column}.form-row{grid-template-columns:1fr}
+  .cta-band{flex-direction:column;text-align:center}
+  .service-item{flex-direction:column}
+  .contact-wrap{flex-direction:column}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="logo-wrap" onclick="goTo('home')">
+    <div class="logo-av">AV</div>
+    <div class="logo-text">
+      <div class="top">Builders <span>&</span> Promotters</div>
+      <div class="bottom">The Joy Of Building Best</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a onclick="goTo('home')" id="nav-home" class="active">Home</a>
+    <a onclick="goTo('services')" id="nav-services">Services</a>
+    <a onclick="goTo('portfolio')" id="nav-portfolio">Portfolio</a>
+    <a onclick="goTo('contact')" id="nav-contact">Contact</a>
+    <button class="btn" onclick="goTo('contact')">Get a Quote</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="goTo('home');toggleMenu()">Home</a>
+  <a onclick="goTo('services');toggleMenu()">Services</a>
+  <a onclick="goTo('portfolio');toggleMenu()">Portfolio</a>
+  <a onclick="goTo('contact');toggleMenu()">Contact</a>
+  <button class="btn" onclick="goTo('contact');toggleMenu()">Get a Quote</button>
+</div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✦ Trusted Since 1994</div>
+      <h1>Building <span>Foundations</span><br/>That Last Generations</h1>
+      <p>AV Builders and Promotters — your trusted partner for precision construction, Vasthu consultation, and approved licensed building surveying in Coimbatore.</p>
+      <div class="hero-btns">
+        <button class="btn btn-sec" onclick="goTo('contact')">Get a Free Quote</button>
+        <button class="btn btn-outline" onclick="goTo('portfolio')">View Portfolio</button>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="hero-card"><div class="big">450+</div><div class="label">Projects Completed</div></div>
+        <div class="hero-card"><div class="big">30+</div><div class="label">Years of Excellence</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="num">450+</div><div class="lbl">Projects Delivered</div></div>
+    <div class="stat-box"><div class="num">30+</div><div class="lbl">Years Experience</div></div>
+    <div class="stat-box"><div class="num">100%</div><div class="lbl">Licensed & Approved</div></div>
+    <div class="stat-box"><div class="num">500+</div><div class="lbl">Happy Clients</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Our Core Services</div>
+    <div class="section-sub">Comprehensive building solutions from planning to execution</div>
+    <div class="cards-grid">
+      <div class="card" onclick="goTo('services')">
+        <div class="card-icon"><iconify-icon icon="lucide:triangle"></iconify-icon></div>
+        <h3>Pyramid Engineering</h3>
+        <p>Specialized structural engineering with precision-driven planning and modern methods.</p>
+      </div>
+      <div class="card" onclick="goTo('services')">
+        <div class="card-icon"><iconify-icon icon="lucide:building-2"></iconify-icon></div>
+        <h3>Construction & Building</h3>
+        <p>Full-scale contractor and constructor services for residential and commercial projects.</p>
+      </div>
+      <div class="card" onclick="goTo('services')">
+        <div class="card-icon"><iconify-icon icon="lucide:compass"></iconify-icon></div>
+        <h3>Vasthu Consultation</h3>
+        <p>Traditional spatial layout and alignment advice combining ancient wisdom with modern design.</p>
+      </div>
+      <div class="card" onclick="goTo('services')">
+        <div class="card-icon"><iconify-icon icon="lucide:ruler"></iconify-icon></div>
+        <h3>Building Surveying</h3>
+        <p>Government-approved licensed building surveyor operations ensuring full compliance.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background:var(--input)">
+    <div class="about-row">
+      <div class="about-text">
+        <div class="section-title">About the Firm</div>
+        <div class="section-sub">30 years of precision and trust</div>
+        <p>Located at AVS Building on Narasipuram Road (opposite Kumaran Medical, Thondamuthur, CBE), AV Builders and Promotters is a cornerstone of the regional construction industry.</p>
+        <p>We combine traditional methodologies — including specialized Vasthu consulting — with advanced modern construction practices. As approved licensed building surveyors, we ensure complete compliance, structural integrity, and impeccable finish for every project.</p>
+        <button class="btn" onclick="goTo('contact')" style="margin-top:8px">Contact Us</button>
+      </div>
+      <div class="about-side">
+        <div class="profile-card">
+          <div class="avatar"><iconify-icon icon="lucide:hard-hat"></iconify-icon></div>
+          <h3>AV. Gowrishankar</h3>
+          <div class="role">Principal Engineer</div>
+          <div class="quote">"Bringing over 30 years of precision engineering and Vasthu-compliant designs to life — one foundation at a time."</div>
+          <div class="badge"><iconify-icon icon="lucide:shield-check"></iconify-icon> Approved Licensed Surveyor</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">What Our Clients Say</div>
+    <div class="section-sub">Trusted by 500+ families and businesses across Coimbatore</div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Exceptional work on our home. Mr. Gowrishankar ensured everything was Vasthu-compliant and the finish quality was outstanding."</p>
+        <div class="author">Rajesh Kumar</div>
+        <div class="loc">Thondamuthur, CBE</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"Delivered our commercial complex on time and within budget. The structural quality exceeded our expectations completely."</p>
+        <div class="author">Priya Suresh</div>
+        <div class="loc">Coimbatore</div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>"The Vasthu consultation was spot on. AV Builders handled every detail of the construction with professionalism."</p>
+        <div class="author">Muthu Krishnan</div>
+        <div class="loc">Narasipuram</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div>
+      <h2>Ready to Build Your Dream?</h2>
+      <p>Get a free consultation and quote from our expert team today.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn" onclick="goTo('contact')">Get Free Quote →</button>
+      <a href="tel:7279887988" class="btn" style="background:rgba(255,255,255,.2);color:#fff;text-decoration:none">📞 72 79 88 79 88</a>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES PAGE -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <h1>Our Services</h1>
+    <p>From Vasthu-aligned planning to complete construction execution — we handle every aspect of your building journey.</p>
+  </div>
+  <div class="services-list">
+    <div class="service-item">
+      <div class="service-icon"><iconify-icon icon="lucide:triangle"></iconify-icon></div>
+      <div>
+        <h3>Pyramid Engineering</h3>
+        <p>Specialized structural engineering combining pyramid geometry principles with modern structural analysis. We design load-bearing frameworks that maximize strength while maintaining spatial harmony. Our pyramid engineering service covers structural calculations, material optimization, and compliance with BIS standards.</p>
+        <div class="tags"><span class="tag">Structural Design</span><span class="tag">Load Analysis</span><span class="tag">BIS Compliant</span></div>
+      </div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><iconify-icon icon="lucide:building-2"></iconify-icon></div>
+      <div>
+        <h3>Construction & Building</h3>
+        <p>Full-scale construction services for residential homes, apartment complexes, commercial buildings, and industrial facilities. We manage the entire project lifecycle — from foundation to finishing — with dedicated site supervisors, quality materials, and transparent progress reporting.</p>
+        <div class="tags"><span class="tag">Residential</span><span class="tag">Commercial</span><span class="tag">Industrial</span><span class="tag">Turnkey</span></div>
+      </div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><iconify-icon icon="lucide:compass"></iconify-icon></div>
+      <div>
+        <h3>Vasthu Consultation</h3>
+        <p>Traditional Vasthu Shastra consultation integrated with modern architectural planning. Our expert ensures directional alignment, spatial energy flow, and room placement follow Vasthu principles — creating homes that promote wellbeing and prosperity for your family.</p>
+        <div class="tags"><span class="tag">Floor Plan Review</span><span class="tag">Direction Alignment</span><span class="tag">Room Placement</span></div>
+      </div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><iconify-icon icon="lucide:ruler"></iconify-icon></div>
+      <div>
+        <h3>Building Surveying</h3>
+        <p>Government-approved licensed building surveyor services covering land surveys, building plan approvals, structural condition assessments, and compliance certificates. We coordinate with municipal authorities to ensure your project has all necessary legal clearances.</p>
+        <div class="tags"><span class="tag">Land Survey</span><span class="tag">Plan Approval</span><span class="tag">Compliance Cert</span></div>
+      </div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><iconify-icon icon="lucide:layout"></iconify-icon></div>
+      <div>
+        <h3>Interior Design & Planning</h3>
+        <p>Complete interior space planning and design services. From initial concept to final execution — we design functional, aesthetic interiors that align with your Vasthu requirements and personal style preferences. Modular kitchens, false ceilings, flooring, and electrical planning included.</p>
+        <div class="tags"><span class="tag">Space Planning</span><span class="tag">Modular Kitchen</span><span class="tag">Electrical Layout</span></div>
+      </div>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><iconify-icon icon="lucide:file-text"></iconify-icon></div>
+      <div>
+        <h3>Plan & Permit Assistance</h3>
+        <p>End-to-end support for obtaining building permits, CMDA/DTCP approvals, and other regulatory clearances. Our team handles documentation, authority liaisons, and follow-ups so you can focus on your project without administrative hassles.</p>
+        <div class="tags"><span class="tag">CMDA Approval</span><span class="tag">DTCP</span><span class="tag">Documentation</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-band">
+    <div><h2>Need a Custom Solution?</h2><p>Talk to our experts for a tailored construction plan.</p></div>
+    <button class="btn" onclick="goTo('contact')">Contact Us →</button>
+  </div>
+</div>
+
+<!-- PORTFOLIO PAGE -->
+<div class="page" id="page-portfolio">
+  <div class="page-hero">
+    <h1>Our Portfolio</h1>
+    <p>450+ successful projects across residential, commercial, and industrial sectors in Coimbatore and surroundings.</p>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProjects('all',this)">All Projects</button>
+    <button class="filter-btn" onclick="filterProjects('residential',this)">Residential</button>
+    <button class="filter-btn" onclick="filterProjects('commercial',this)">Commercial</button>
+    <button class="filter-btn" onclick="filterProjects('industrial',this)">Industrial</button>
+    <button class="filter-btn" onclick="filterProjects('vasthu',this)">Vasthu Projects</button>
+  </div>
+  <div class="portfolio-grid" id="portfolioGrid"></div>
+  <div class="cta-band">
+    <div><h2>Want to See More?</h2><p>Visit our office to view detailed project portfolios and testimonials.</p></div>
+    <button class="btn" onclick="goTo('contact')">Get in Touch →</button>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <h1>Contact Us</h1>
+    <p>Reach out to discuss your project requirements. We offer free initial consultations.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-form-side">
+      <h2 style="font-size:22px;font-weight:700;margin-bottom:6px">Send Us a Message</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:24px">We'll get back to you within 24 hours</p>
+      <div class="success-msg" id="successMsg"><iconify-icon icon="lucide:check-circle"></iconify-icon> Thank you! We'll contact you shortly.</div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name *</label><input type="text" id="fname" placeholder="Your first name"/></div>
+        <div class="form-group"><label>Last Name *</label><input type="text" id="lname" placeholder="Your last name"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone Number *</label><input type="tel" id="phone" placeholder="Your phone number"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="Your email (optional)"/></div>
+      </div>
+      <div class="form-group">
+        <label>Service Required *</label>
+        <select id="service">
+          <option value="">Select a service</option>
+          <option>Pyramid Engineering</option>
+          <option>Construction & Building</option>
+          <option>Vasthu Consultation</option>
+          <option>Building Surveying</option>
+          <option>Interior Design & Planning</option>
+          <option>Plan & Permit Assistance</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Project Location</label><input type="text" id="location" placeholder="Area / Locality in Coimbatore"/></div>
+      <div class="form-group"><label>Message / Requirements</label><textarea id="message" placeholder="Tell us about your project, approximate size, budget, timeline..."></textarea></div>
+      <button class="btn btn-sec" style="width:100%;padding:13px" onclick="submitForm()">Send Message →</button>
+    </div>
+    <div class="contact-info-side">
+      <div class="info-card">
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:20px">Contact Information</h3>
+        <div class="info-item">
+          <div class="info-icon"><iconify-icon icon="lucide:map-pin"></iconify-icon></div>
+          <div>
+            <h4>Office Address</h4>
+            <p>No.63 D-6, AV Building, Narasipuram Main Road, Thondamuthur, Coimbatore – 641109<br/><small style="color:var(--primary)">(Opposite Kumaran Medical)</small></p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><iconify-icon icon="lucide:phone"></iconify-icon></div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:7279887988" style="color:var(--primary);font-weight:700;text-decoration:none">72 79 88 79 88</a></p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"><iconify-icon icon="lucide:mail"></iconify-icon></div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:avbuildersandpromotters@gmail.com" style="color:var(--primary);font-weight:600;font-size:12px;text-decoration:none">avbuildersandpromotters@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="info-item" style="margin-bottom:0">
+          <div class="info-icon"><iconify-icon icon="lucide:clock"></iconify-icon></div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Monday – Saturday<br/>9:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <a href="https://maps.google.com/?q=Thondamuthur+Coimbatore" target="_blank" class="map-placeholder">
+        <iconify-icon icon="lucide:map"></iconify-icon>
+        <p>View on Google Maps</p>
+        <small style="font-size:12px;opacity:.6">Thondamuthur, CBE – 641109</small>
+      </a>
+      <div style="margin-top:20px;padding:20px;background:color-mix(in srgb,var(--secondary) 10%,transparent);border-radius:12px;border:1px solid color-mix(in srgb,var(--secondary) 20%,transparent)">
+        <div style="font-size:14px;font-weight:700;margin-bottom:6px">🏆 Why Choose Us?</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.8">✅ 30+ years proven experience<br/>✅ Government approved license<br/>✅ Vasthu-integrated designs<br/>✅ On-time project delivery<br/>✅ 100% compliance guaranteed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <div class="top">AV Builders <span>&</span> Promotters</div>
+        <div class="tagline">The Joy Of Building Best</div>
+      </div>
+      <p style="font-size:13px;color:rgba(255,255,255,.6);margin-top:14px;line-height:1.7">Pyramid engineer, builder, Vasthu consultant & approved licensed building surveyor based in Coimbatore.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a onclick="goTo('home')">Home</a>
+      <a onclick="goTo('services')">Services</a>
+      <a onclick="goTo('portfolio')">Portfolio</a>
+      <a onclick="goTo('contact')">Contact Us</a>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a onclick="goTo('services')">Pyramid Engineering</a>
+      <a onclick="goTo('services')">Construction & Building</a>
+      <a onclick="goTo('services')">Vasthu Consultation</a>
+      <a onclick="goTo('services')">Building Surveying</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p><iconify-icon icon="lucide:phone" style="color:var(--secondary)"></iconify-icon> 72 79 88 79 88</p>
+      <p style="font-size:12px"><iconify-icon icon="lucide:mail" style="color:var(--secondary)"></iconify-icon> avbuildersandpromotters@gmail.com</p>
+      <p><iconify-icon icon="lucide:map-pin" style="color:var(--secondary)"></iconify-icon> Thondamuthur, CBE – 641109</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> AV Builders and Promotters. All rights reserved.</p>
+    <p>Designed with ❤ for quality construction</p>
+  </div>
+</footer>
+
+<script>
+const projects = [
+  {title:"Gowrishankar Residence",type:"residential",area:"2,400 sqft",year:"2023",loc:"Thondamuthur",icon:"🏠",color:"#e8f4f8",desc:"3BHK villa with Vasthu-compliant layout"},
+  {title:"Sri Kumaran Complex",type:"commercial",area:"8,200 sqft",year:"2022",loc:"Coimbatore",icon:"🏢",color:"#fff3e0",desc:"4-storey commercial building with retail spaces"},
+  {title:"Raj Textile Warehouse",type:"industrial",area:"15,000 sqft",year:"2022",loc:"Narasipuram",icon:"🏭",color:"#f3e5f5",desc:"Industrial warehouse with loading bays"},
+  {title:"Murugan Vasthu Home",type:"vasthu",area:"1,800 sqft",year:"2023",loc:"CBE",icon:"🏡",color:"#e8f5e9",desc:"Fully Vasthu-certified residential home"},
+  {title:"Lakshmi Apartment Block",type:"residential",area:"12,000 sqft",year:"2021",loc:"Thondamuthur",icon:"🏘",color:"#e8f4f8",desc:"10-unit residential apartment complex"},
+  {title:"Anand IT Park",type:"commercial",area:"22,000 sqft",year:"2020",loc:"Coimbatore",icon:"🏗",color:"#fff3e0",desc:"Modern IT park with 3 floors"},
+  {title:"Selvam Cold Storage",type:"industrial",area:"9,500 sqft",year:"2021",loc:"Narasipuram",icon:"🏭",color:"#f3e5f5",desc:"Insulated cold storage facility"},
+  {title:"Priya Vasthu Villa",type:"vasthu",area:"2,100 sqft",year:"2023",loc:"Thondamuthur",icon:"🏠",color:"#e8f5e9",desc:"Pyramid-engineered Vasthu villa"},
+  {title:"CBE Business Centre",type:"commercial",area:"18,000 sqft",year:"2019",loc:"Coimbatore",icon:"🏢",color:"#fff3e0",desc:"Multi-tenant commercial business centre"},
+];
+
+function renderProjects(filter){
+  const grid=document.getElementById('portfolioGrid');
+  const filtered=filter==='all'?projects:projects.filter(p=>p.type===filter);
+  grid.innerHTML=filtered.map(p=>`
+    <div class="project-card">
+      <div class="project-img" style="background:${p.color};font-size:56px">
+        ${p.icon}
+        <div class="overlay"><span style="color:#fff;font-weight:700;font-size:14px">View Details</span></div>
+      </div>
+      <div class="project-info">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <div class="project-meta">
+          <span><iconify-icon icon="lucide:map-pin" style="font-size:13px"></iconify-icon> ${p.loc}</span>
+          <span><iconify-icon icon="lucide:maximize" style="font-size:13px"></iconify-icon> ${p.area}</span>
+          <span><iconify-icon icon="lucide:calendar" style="font-size:13px"></iconify-icon> ${p.year}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterProjects(type,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(type);
+}
+
+function goTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el=document.getElementById('nav-'+page);
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function submitForm(){
+  const fname=document.getElementById('fname').value.trim();
+  const lname=document.getElementById('lname').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const service=document.getElementById('service').value;
+  if(!fname||!lname||!phone||!service){
+    alert('Please fill in all required fields (Name, Phone, and Service).');
+    return;
+  }
+  const msg=document.getElementById('successMsg');
+  msg.classList.add('show');
+  ['fname','lname','phone','email','location','message'].forEach(id=>{document.getElementById(id).value=''});
+  document.getElementById('service').value='';
+  setTimeout(()=>msg.classList.remove('show'),5000);
+}
+
+renderProjects('all');
+document.getElementById("year").innerHTML = new Date().getFullYear();
+</script>
+</body>
+</html>
